@@ -226,6 +226,16 @@ function controllaLanding(nome, html) {
     const agganciaId = /#richiesta|getElementById\(\s*['"]richiesta['"]\s*\)/.test(fuori);
     if (agganciaClasse && !classi.includes("leadform")) sbagliato(nome, "lo script della pagina aggancia form.leadform: il modulo deve avere la classe leadform.");
     if (!agganciaClasse && !agganciaId) sbagliato(nome, "lo script della pagina non aggancia il modulo (#richiesta o form.leadform).");
+    // I pezzi del form che lo script della pagina usa: se mancano, il modulo non va avanti o non dice gli errori.
+    const classiNelForm = [...form.matchAll(/\sclass="([^"]*)"/g)].map((m) => m[1].split(/\s+/));
+    const ha = (c) => classiNelForm.some((cl) => cl.includes(c));
+    if (/\$\$\(\s*'\.step'\s*,\s*f\s*\)/.test(fuori)) {
+      if (!ha("step")) sbagliato(nome, "lo script della pagina va avanti a passi (.step) ma nel modulo non ci sono passi con la classe step.");
+      else if (!classiNelForm.some((cl) => cl.includes("step") && cl.includes("on"))) sbagliato(nome, 'il primo passo del modulo deve avere le classi "step on" (se no non si vede).');
+    }
+    if (/\$\(\s*'\.err'\s*,\s*(f|steps\[i\])\s*\)/.test(fuori) && !ha("err")) {
+      sbagliato(nome, 'nel modulo manca il riquadro dei messaggi (class="err"): senza, gli errori non si vedono o l\'invio si blocca.');
+    }
     if (!/addEventListener\(\s*['"]submit['"]/.test(fuori) || !/preventDefault\(\)/.test(fuori)) {
       sbagliato(nome, "lo script della pagina deve gestire l'invio (addEventListener('submit') con preventDefault()).");
     }

@@ -196,15 +196,26 @@ confermato, poi si toglie la classe. I segnaposti come «… da confermare» o
    Sono due indirizzi diversi, gli stessi per tutte le landing.
 3. `draft:false,`
 
+Le tre landing di oggi si chiamano `formula`, `analisi` e `vsl` (`variant`):
+su una landing online il nome non si cambia, se no nel foglio la colonna
+«landing» cambia a metà.
+
 Con `draft:false` il controllo è più severo. Non pubblica se resta:
 - un testo in giallo o una frase «da confermare» o «da inserire» (anche nel
   titolo, nella descrizione o in un `alt`);
 - un indirizzo di Zapier mancante, sbagliato o uguale all'altro;
 - una pagina col lettore video (`data-vsl`) senza video.
 
-Dopo la pubblicazione, una **prova vera** da un iPhone e da un Android, un
-lead per landing col nome che comincia con `<test lead`. Il contatto deve
-arrivare nel foglio e nel gestionale, senza avvisi nella run dello Zap B.
+Gli indirizzi e `draft:false` si mettono **nello stesso salvataggio**: una
+bozza con gli indirizzi manda contatti veri.
+
+Dopo la pubblicazione, la **prova vera**, da un iPhone e da un Android, per
+ogni landing: due lead col nome che comincia con `<test lead` e la **casella
+facoltativa spuntata**, uno aprendo la pagina con `?gclid=prova123`
+nell'indirizzo e uno con `?wbraid=prova456`. Il contatto deve arrivare nel
+foglio e nel gestionale, e la run dello Zap B deve rispondere `201` senza
+avvisi. Sui lead veri senza la casella o senza un clic Google, l'avviso
+«gclid: assente» è normale.
 
 ## La prima volta (la fa Andrea, una volta sola)
 
