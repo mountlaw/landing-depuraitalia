@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depuratori Italia</title>
+<!--
+  MODELLO DI LANDING NUOVA (07/12/2026). Si copia nella cartella principale con
+  un nome breve (per esempio promo-natale.html -> /promo-natale) e si cambia
+  tutto quello che si vuole: testi, immagini, grafica, sezioni.
+  NON si cambiano: lo script data-modulo-lead-js, i nomi dei campi del form
+  id="richiesta", la casella facoltativa mai spuntata, il campo trappola
+  sito_web, la riga ML.invia(...) e le chiavi di DI_CONFIG. Vedi README.md.
+-->
+<style>
+:root{--navy:#013656;--sky:#29a9e1;--ice:#e8f5fb;--ink:#10293c;--muted:#4c6578;--line:#d5e3ec;--amber:#ffe98a;--red:#d9122a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.draftbar{display:none;background:var(--amber);color:#3b3000;font-size:14px;padding:7px 20px;text-align:center}
+.draft .draftbar{display:block}
+.draft .v{background:var(--amber);color:#3b3000;padding:0 3px;border-radius:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px}
+.hero{background:var(--ice)}
+.hero .wrap{display:grid;gap:28px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:start}}
+h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 14px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 18px}
+ul.punti{padding-left:20px;margin:0} ul.punti li{margin:6px 0}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(1,54,86,.08)}
+.ft{font-weight:800;color:var(--navy);font-size:20px;margin:0 0 4px} .fs{color:var(--muted);margin:0 0 14px}
+.fld{display:block;margin:0 0 12px} .fld span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.fld input,.fld select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:10px 0}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button[type=submit]{width:100%;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:12px;background:var(--navy);color:#fff;cursor:pointer}
+button[type=submit]:disabled{opacity:.6}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="draftbar">Bozza: i dati evidenziati in giallo sono da confermare con il cliente.</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Il titolo della landing nuova</h1>
+      <p class="lead">Una frase che spiega l'offerta. <span class="v">Ogni numero o promessa da confermare va in giallo, così.</span></p>
+      <ul class="punti">
+        <li>Primo vantaggio</li>
+        <li>Secondo vantaggio</li>
+        <li>Terzo vantaggio</li>
+      </ul>
+    </div>
+
+    <form class="fcard" id="richiesta" novalidate>
+      <p class="ft">Richiedi il contatto</p>
+      <p class="fs">Ci vogliono 30 secondi e non ti impegna a nulla.</p>
+      <input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="fld"><span>La tua provincia</span>
+        <select name="provincia" required>
+          <option value="">Scegli…</option>
+          <optgroup label="Lombardia"><option value="BG">Bergamo</option><option value="BS">Brescia</option><option value="CO">Como</option><option value="CR">Cremona</option><option value="LC">Lecco</option><option value="LO">Lodi</option><option value="MN">Mantova</option><option value="MI">Milano</option><option value="MB">Monza e Brianza</option><option value="PV">Pavia</option><option value="SO">Sondrio</option><option value="VA">Varese</option></optgroup>
+          <optgroup label="Piemonte"><option value="AL">Alessandria</option><option value="AT">Asti</option><option value="BI">Biella</option><option value="CN">Cuneo</option><option value="NO">Novara</option><option value="TO">Torino</option><option value="VB">Verbano-Cusio-Ossola</option><option value="VC">Vercelli</option></optgroup>
+          <optgroup label="Emilia-Romagna"><option value="BO">Bologna</option><option value="FE">Ferrara</option><option value="FC">Forlì-Cesena</option><option value="MO">Modena</option><option value="PR">Parma</option><option value="PC">Piacenza</option><option value="RA">Ravenna</option><option value="RE">Reggio Emilia</option><option value="RN">Rimini</option></optgroup>
+        </select>
+      </label>
+      <label class="fld"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+      <label class="fld"><span>Cognome</span><input name="cognome" autocomplete="family-name"></label>
+      <label class="fld"><span>Cellulare</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label class="consent"><input type="checkbox" name="consenso_privacy" value="1"><span>Ho letto l'<a href="https://www.depuratoritalia.it/privacy-policy/" target="_blank" rel="noopener">informativa privacy</a> e voglio essere ricontattato per questa richiesta.</span></label>
+      <label class="consent"><input type="checkbox" name="consenso_piattaforme" value="1"><span>Facoltativo: acconsento che Depuratori Italia comunichi a Google e Meta l'esito della mia richiesta (per esempio l'appuntamento fissato) per misurare la pubblicità.</span></label>
+      <button type="submit">Invia la richiesta</button>
+      <p class="err" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap">Copyright © 2026 Depuratori Italia, Idea Casa S.r.l. · <span class="v">Partita IVA e sede da inserire</span> · <a href="https://www.depuratoritalia.it/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div></footer>
+
+<script data-modulo-lead-js>
+/*
+ * MODULO LEAD PER LE LANDING DI DEPURATORITALIA (versione del 03/12/2026)
+ *
+ * Due modi di usarlo:
+ *  1. una landing nuova: lo si include una volta prima della chiusura del
+ *     body (un tag script con src="modulo-lead.js" e defer) e si mette sul
+ *     form l'attributo data-modulo-lead (vedi esempio.html);
+ *  2. una landing che ha gia' il suo modulo (passi, controlli, pagina di
+ *     grazie), come le tre in pagine/: lo si incolla intero in un tag script
+ *     e il suo invio chiama ModuloLead.invia({...}) al posto del suo fetch.
+ *     Su quel form NON va data-modulo-lead (si manderebbe due volte).
+ * In questo file non deve mai comparire la chiusura di un tag script ne'
+ * l'apertura di un commento HTML: lo si incolla dentro la pagina.
+ *
+ * Cosa fa, all'invio del modulo:
+ *  - controlla che il telefono sia un CELLULARE italiano (3xx...): il
+ *    gestionale aggancia il lead all'appuntamento leggendo il cellulare;
+ *  - crea un id NUOVO per ogni invio e scrive l'ora dell'invio (UTC);
+ *  - prende gli UTM dall'indirizzo della pagina e, SOLO se la persona ha
+ *    spuntato la casella facoltativa per Meta e Google, anche gclid, gbraid e
+ *    wbraid (senza quel consenso la conversione non partirebbe comunque);
+ *  - le domande in piu' del modulo (orario preferito, messaggio...) passano
+ *    col prefisso «altro_» (orario -> altro_orario), fino a 30, tagliate a
+ *    500 caratteri;
+ *  - manda lo stesso modulo a DUE Catch Hook di Zapier, indipendenti:
+ *    quello delle telefoniste (l'action del form, Zap A) e quello del
+ *    gestionale (data-hook-gestionale, Zap B). Se il gestionale ha un
+ *    problema, le telefoniste ricevono lo stesso;
+ *  - in formato form (application/x-www-form-urlencoded: e' un'intestazione
+ *    che non fa scattare il controllo CORS preventivo);
+ *  - va alla pagina di grazie SOLO se lo Zap delle telefoniste ha risposto
+ *    bene; se no mostra il messaggio d'errore col numero da chiamare.
+ *
+ * ATTENZIONE: un indirizzo di Zapier scritto male risponde «ok» al primo
+ * invio, e uno Zap appena spento anche per qualche minuto. La pagina non lo
+ * puo' vedere: ogni landing nuova (o action cambiata) si prova con un lead
+ * «<test lead» che deve arrivare alle telefoniste e nel gestionale.
+ *
+ * Cosa NON fa: non salva niente nel browser (niente cookie, niente
+ * localStorage), non carica script di altri, non contiene chiavi. La chiave
+ * del gestionale sta solo in Zapier.
+ */
+(function (globale) {
+  "use strict";
+
+  var CLIC = ["gclid", "gbraid", "wbraid"];
+  var UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+  var PERSONA = ["nome", "cognome", "nome_completo", "email", "comune", "cap", "provincia"];
+  var MAX_CLIC = 500;
+  var MAX_ALTRO = 500;
+  var MAX_ALTRI = 30;
+  var MAX_UTM = 300;
+  var ATTESA_MS = 15000;
+
+  /** I parametri dell'indirizzo (?gclid=...&utm_source=...) come oggetto semplice. */
+  function parametri(cerca) {
+    var fuori = {};
+    var testo = String(cerca || "").replace(/^\?/, "");
+    if (!testo) return fuori;
+    var pezzi = testo.split("&");
+    for (var i = 0; i < pezzi.length; i++) {
+      if (!pezzi[i]) continue;
+      var uguale = pezzi[i].indexOf("=");
+      var chiave = uguale < 0 ? pezzi[i] : pezzi[i].slice(0, uguale);
+      var valore = uguale < 0 ? "" : pezzi[i].slice(uguale + 1);
+      try {
+        chiave = decodeURIComponent(chiave.replace(/\+/g, " "));
+        valore = decodeURIComponent(valore.replace(/\+/g, " "));
+      } catch (e) {
+        continue;
+      }
+      if (!(chiave in fuori)) fuori[chiave] = valore;
+    }
+    return fuori;
+  }
+
+  /**
+   * Il cellulare italiano ripulito (3471234567), o null se non e' un
+   * cellulare. Si tiene solo cifre e «+»: un numero incollato dai Contatti ha
+   * caratteri invisibili di direzione del testo.
+   */
+  function cellulare(valore) {
+    var s = String(valore || "").replace(/[^\d+]/g, "");
+    s = s.replace(/^(\+39|0039)/, "");
+    return /^3\d{8,9}$/.test(s) ? s : null;
+  }
+
+  /** Un id diverso per ogni invio. randomUUID manca sui Safari vecchi e fuori da https. */
+  function idInvio(c) {
+    try {
+      if (c && typeof c.randomUUID === "function") return c.randomUUID();
+    } catch (e) {
+      /* si passa alla strada sotto */
+    }
+    var b = new Uint8Array(16);
+    if (c && typeof c.getRandomValues === "function") c.getRandomValues(b);
+    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = "";
+    for (var j = 0; j < 16; j++) h += (b[j] < 16 ? "0" : "") + b[j].toString(16);
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  /**
+   * Taglia a n caratteri senza spezzare un carattere doppio (un'emoji, nel
+   * nome di un'inserzione): mezzo carattere fa fermare encodeURIComponent.
+   */
+  function taglia(s, n) {
+    var t = s.slice(0, n);
+    return /[\uD800-\uDBFF]$/.test(t) ? t.slice(0, -1) : t;
+  }
+
+  /** Il testo con ogni mezzo carattere rimasto solo (incollato) sostituito da «?» nel rombo. */
+  function benFormato(v) {
+    return String(v).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (m) {
+      return m.length === 2 ? m : "�";
+    });
+  }
+
+  /** Un valore dell'indirizzo buono da mandare: senza spazi dentro e non troppo lungo. */
+  function pulito(v, max) {
+    if (typeof v !== "string") return null;
+    var s = v.trim();
+    if (!s || s.length > max || /\s/.test(s)) return null;
+    return s;
+  }
+
+  /**
+   * IL CORPO DA MANDARE A ZAPIER (tutti testi). I nomi sono gia' quelli del
+   * gestionale: nello Zap si mappano uno a uno, senza rinominare niente.
+   *  campi: {nome, cognome, telefono, email, cap, ..., privacy: bool, piattaforme: bool}
+   *  query: i parametri dell'indirizzo; adesso: Date; id: l'id dell'invio;
+   *  pagina: indirizzo della pagina SENZA i parametri; referrer: da dove arriva.
+   */
+  function costruisciCorpo(o) {
+    var campi = o.campi || {};
+    var query = o.query || {};
+    var corpo = { id_esterno: o.id, alla_fonte_il: o.adesso.toISOString() };
+    for (var i = 0; i < PERSONA.length; i++) {
+      var v = campi[PERSONA[i]];
+      if (typeof v === "string" && v.trim()) corpo[PERSONA[i]] = v.trim();
+    }
+    corpo.telefono = cellulare(campi.telefono) || String(campi.telefono || "").trim();
+    corpo.consenso_privacy = campi.privacy ? "1" : "0";
+    corpo.consenso_piattaforme = campi.piattaforme ? "1" : "0";
+    if (o.testoConsenso) corpo.consenso_testo = String(o.testoConsenso);
+    if (campi.piattaforme) {
+      for (var c = 0; c < CLIC.length; c++) {
+        var clic = pulito(query[CLIC[c]], MAX_CLIC);
+        if (clic) corpo[CLIC[c]] = clic;
+      }
+    }
+    for (var u = 0; u < UTM.length; u++) {
+      var utm = query[UTM[u]];
+      if (typeof utm === "string" && utm.trim()) corpo[UTM[u]] = taglia(utm.trim(), MAX_UTM);
+    }
+    if (o.pagina) corpo.pagina_url = o.pagina;
+    if (o.referrer) corpo.referrer = o.referrer;
+    // Le domande in piu' della landing (orario preferito, messaggio...): passano
+    // col prefisso «altro_», cosi' non prendono mai il posto di un campo che il
+    // gestionale legge (un «id», un «phone», una «campagna» scritti dalla landing).
+    var altri = o.altri || {};
+    for (var k in altri) {
+      if (Object.prototype.hasOwnProperty.call(altri, k) && RISERVATI.indexOf(k) < 0) corpo["altro_" + k] = altri[k];
+    }
+    return corpo;
+  }
+
+  /** I nomi che il pezzo scrive da se': una domanda in piu' con lo stesso nome si ignora. */
+  var RISERVATI = ["id_esterno", "alla_fonte_il", "telefono", "canale", "sito_web", "consenso_privacy", "consenso_piattaforme", "consenso_testo", "consenso_marketing", "consenso_ad_user_data", "consenso_ad_personalization", "pagina_url", "referrer", "fbclid"]
+    .concat(PERSONA, CLIC, UTM);
+
+  /** Gli altri campi del modulo (non quelli letti qui, non file, tasti o password), come testo. */
+  function altriCampi(modulo) {
+    var fuori = {};
+    var el = modulo.elements;
+    var quanti = 0;
+    if (!el || typeof el.length !== "number") return fuori;
+    for (var i = 0; i < el.length && quanti < MAX_ALTRI; i++) {
+      var c = el[i];
+      if (!c || !c.name || RISERVATI.indexOf(c.name) >= 0) continue;
+      var tipo = String(c.type || "").toLowerCase();
+      if (/^(file|submit|button|reset|password|image)$/.test(tipo)) continue;
+      var v;
+      if (tipo === "checkbox") v = c.checked ? (c.value && c.value !== "on" ? c.value : "1") : "";
+      else if (tipo === "radio") {
+        if (!c.checked) continue;
+        v = c.value;
+      } else v = c.value;
+      v = taglia(String(v == null ? "" : v).trim(), MAX_ALTRO);
+      if (!v) continue;
+      if (c.name in fuori) fuori[c.name] += ", " + v; // caselle multiple con lo stesso nome
+      else {
+        fuori[c.name] = v;
+        quanti++;
+      }
+    }
+    return fuori;
+  }
+
+  /** {chiave: valore} -> testo «form» (a=1&b=2), quello che il Catch Hook legge. */
+  function comeForm(corpo) {
+    var pezzi = [];
+    for (var k in corpo) {
+      if (Object.prototype.hasOwnProperty.call(corpo, k)) {
+        pezzi.push(encodeURIComponent(benFormato(k)) + "=" + encodeURIComponent(benFormato(corpo[k])));
+      }
+    }
+    return pezzi.join("&");
+  }
+
+  /** Solo l'origine di chi ci manda (https://www.google.com), mai l'indirizzo intero. */
+  function soloOrigine(indirizzo) {
+    var m = /^(https?:\/\/[^\/?#]+)/i.exec(String(indirizzo || ""));
+    return m ? m[1] : "";
+  }
+
+  function valore(modulo, nome) {
+    var el = modulo.elements[nome];
+    return el && typeof el.value === "string" ? el.value : "";
+  }
+
+  function spuntata(modulo, nome) {
+    var el = modulo.elements[nome];
+    return !!(el && el.checked);
+  }
+
+  /** Un indirizzo di Catch Hook vero: https, di Zapier, non quello d'esempio. */
+  function hookBuono(h) {
+    return /^https:\/\/hooks\.zapier\.com\/hooks\/catch\//.test(h) && !/\/0000000\/|xxxxxxx/.test(h);
+  }
+
+  var FORM = "application/x-www-form-urlencoded";
+
+  /** I campi che il gestionale legge, presi dal modulo per nome. */
+  function campiDalModulo(modulo) {
+    var campi = { privacy: spuntata(modulo, "consenso_privacy"), piattaforme: spuntata(modulo, "consenso_piattaforme") };
+    for (var i = 0; i < PERSONA.length; i++) campi[PERSONA[i]] = valore(modulo, PERSONA[i]);
+    campi.telefono = valore(modulo, "telefono");
+    return campi;
+  }
+
+  /**
+   * Una sola chiamata per indirizzo. keepalive (gestionale): la richiesta
+   * finisce anche se intanto si apre la pagina di grazie. segnale
+   * (telefoniste): per lasciar perdere dopo 15 secondi.
+   */
+  function manda(finestra, indirizzo, testo, keepalive, segnale) {
+    var opzioni = { method: "POST", body: testo, headers: { "Content-Type": FORM } };
+    if (keepalive) opzioni.keepalive = true;
+    if (segnale) opzioni.signal = segnale;
+    try {
+      return finestra.fetch(indirizzo, opzioni);
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  function aspetta(finestra, ms) {
+    return new Promise(function (fatto) {
+      finestra.setTimeout(fatto, ms);
+    });
+  }
+
+  function niente() {}
+
+  /**
+   * L'INVIO AI DUE ZAP. Lo usa collega e lo chiamano le landing che hanno
+   * gia' il loro modulo. Costruisce il corpo dal modulo e lo manda.
+   *  o: {modulo, hookTelefoniste, hookGestionale, testoConsenso, extra, finestra}
+   *  extra: altre risposte da aggiungere (la landing, la regione...): passano
+   *  col prefisso altro_ come le domande del modulo.
+   * La promessa si risolve quando le telefoniste hanno ricevuto (e il
+   * gestionale ha avuto al massimo 3 secondi per finire). Si rifiuta se le
+   * telefoniste non hanno ricevuto entro 15 secondi, o subito, senza mandare
+   * niente, se gli indirizzi non vanno bene (errore «Modulo non collegato»).
+   * I controlli sui campi (cellulare, privacy, trappola) li fa chi chiama.
+   */
+  function invia(o) {
+    var finestra = o.finestra || globale;
+    var telefoniste = o.hookTelefoniste || "";
+    var gestionale = o.hookGestionale || "";
+    if (!hookBuono(telefoniste) || !hookBuono(gestionale) || telefoniste === gestionale) {
+      return Promise.reject(new Error("Modulo non collegato"));
+    }
+    // Qualunque errore nel preparare il corpo diventa un rifiuto: chi chiama ha
+    // gia' spento il tasto e lo deve poter riaccendere col messaggio.
+    var testo;
+    try {
+      var altri = altriCampi(o.modulo);
+      var extra = o.extra || {};
+      for (var k in extra) {
+        if (!Object.prototype.hasOwnProperty.call(extra, k) || k in altri) continue;
+        var v = taglia(String(extra[k] == null ? "" : extra[k]).trim(), MAX_ALTRO);
+        if (v) altri[k] = v;
+      }
+      testo = comeForm(
+        costruisciCorpo({
+          campi: campiDalModulo(o.modulo),
+          query: parametri(finestra.location.search),
+          adesso: new Date(),
+          id: idInvio(finestra.crypto),
+          pagina: finestra.location.origin + finestra.location.pathname,
+          referrer: soloOrigine(finestra.document && finestra.document.referrer),
+          testoConsenso: o.testoConsenso || "",
+          altri: altri,
+        })
+      );
+    } catch (e) {
+      return Promise.reject(e);
+    }
+    // Il gestionale: parte per primo e non si aspetta. Un suo errore non
+    // ferma mai la persona ne' le telefoniste.
+    var alGestionale = manda(finestra, gestionale, testo, true, null).then(niente, niente);
+    var controllo = typeof finestra.AbortController === "function" ? new finestra.AbortController() : null;
+    var timer = controllo
+      ? finestra.setTimeout(function () {
+          controllo.abort();
+        }, ATTESA_MS)
+      : null;
+    return manda(finestra, telefoniste, testo, false, controllo ? controllo.signal : null).then(
+      function (r) {
+        if (timer) finestra.clearTimeout(timer);
+        if (!r || !r.ok) throw new Error("risposta " + (r ? r.status : "vuota"));
+        // Si lascia al gestionale al massimo 3 secondi per finire.
+        return Promise.race([alGestionale, aspetta(finestra, 3000)]).then(niente);
+      },
+      function (e) {
+        if (timer) finestra.clearTimeout(timer);
+        throw e;
+      }
+    );
+  }
+
+  function collega(modulo, finestra) {
+    // Lo script incluso due volte non deve agganciare due volte lo stesso modulo (doppi invii).
+    if (modulo.getAttribute("data-collegato")) return;
+    if (modulo.setAttribute) modulo.setAttribute("data-collegato", "1");
+    // Zap A, le telefoniste: sta in action, cosi' senza JavaScript il modulo
+    // arriva comunque a loro (solo coi campi scritti dalla persona).
+    var hookTelefoniste = modulo.getAttribute("action") || "";
+    // Zap B, il gestionale.
+    var hookGestionale = modulo.getAttribute("data-hook-gestionale") || "";
+    var grazie = modulo.getAttribute("data-grazie") || "";
+    var aiuto = modulo.getAttribute("data-telefono-aiuto") || "";
+    var testoConsenso = modulo.getAttribute("data-testo-consenso") || "";
+    var tasto = modulo.querySelector("[type=submit]");
+    var errore = modulo.querySelector("[data-errore]");
+    var inVolo = false;
+
+    function mostra(messaggio) {
+      if (!errore) return;
+      errore.textContent = messaggio;
+      errore.hidden = !messaggio;
+    }
+
+    function sblocca() {
+      inVolo = false;
+      if (tasto) tasto.disabled = false;
+    }
+
+    // Tornando indietro dalla pagina di grazie il browser puo' ridare la
+    // pagina com'era (bfcache), col tasto spento: si riaccende.
+    if (typeof finestra.addEventListener === "function") {
+      finestra.addEventListener("pageshow", function (e) {
+        if (e && e.persisted) {
+          sblocca();
+          mostra("");
+        }
+      });
+    }
+
+    var telefono = modulo.elements.telefono;
+    if (telefono && telefono.addEventListener) {
+      telefono.addEventListener("input", function () {
+        if (telefono.setCustomValidity) telefono.setCustomValidity("");
+      });
+    }
+
+    modulo.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (inVolo) return;
+      mostra("");
+      if (telefono && !cellulare(telefono.value)) {
+        var msg = "Scrivi un numero di cellulare italiano, per esempio 347 123 4567.";
+        if (telefono.setCustomValidity && modulo.reportValidity) {
+          telefono.setCustomValidity(msg);
+          modulo.reportValidity();
+        } else mostra(msg);
+        return;
+      }
+      // Il campo trappola: lo riempiono solo i programmi che compilano tutto.
+      if (valore(modulo, "sito_web")) {
+        if (grazie) finestra.location.assign(grazie);
+        return;
+      }
+      // Errori di montaggio: si vedono alla prima prova, e la pagina non manda niente.
+      if (!telefono) {
+        mostra("Modulo non collegato: manca il campo telefono (name=\"telefono\").");
+        return;
+      }
+      if (!hookBuono(hookTelefoniste)) {
+        mostra("Modulo non collegato: manca l'indirizzo di Zapier delle telefoniste (action del form).");
+        return;
+      }
+      if (!hookBuono(hookGestionale) || hookGestionale === hookTelefoniste) {
+        mostra("Modulo non collegato: manca l'indirizzo di Zapier del gestionale (data-hook-gestionale), diverso da quello delle telefoniste.");
+        return;
+      }
+      inVolo = true;
+      if (tasto) tasto.disabled = true;
+      invia({
+        modulo: modulo,
+        hookTelefoniste: hookTelefoniste,
+        hookGestionale: hookGestionale,
+        testoConsenso: testoConsenso,
+        finestra: finestra,
+      }).then(
+        function () {
+          if (grazie) finestra.location.assign(grazie);
+          else mostra("Grazie! Ti richiamiamo noi.");
+        },
+        function () {
+          sblocca();
+          mostra(
+            "Non siamo riusciti a ricevere la richiesta. Riprova tra un momento" +
+              (aiuto ? " oppure chiamaci al " + aiuto : "") +
+              "."
+          );
+        }
+      );
+    });
+  }
+
+  var esportato = {
+    parametri: parametri,
+    cellulare: cellulare,
+    idInvio: idInvio,
+    costruisciCorpo: costruisciCorpo,
+    comeForm: comeForm,
+    soloOrigine: soloOrigine,
+    collega: collega,
+    invia: invia,
+    hookBuono: hookBuono,
+    altriCampi: altriCampi,
+  };
+  globale.ModuloLead = esportato;
+
+  if (globale.document && typeof globale.fetch === "function") {
+    var avvia = function () {
+      var moduli = globale.document.querySelectorAll("form[data-modulo-lead]");
+      for (var i = 0; i < moduli.length; i++) collega(moduli[i], globale);
+    };
+    if (globale.document.readyState === "loading") globale.document.addEventListener("DOMContentLoaded", avvia);
+    else avvia();
+  }
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+window.DI_CONFIG={
+  variant:'modello',      // il nome della landing: arriva nel gestionale e nel foglio come «landing»
+  draft:true,             // false solo quando e' tutto confermato e i due indirizzi di Zapier ci sono
+  hookTelefoniste:'',     // Zapier, Catch Hook dello Zap A (foglio delle telefoniste)
+  hookGestionale:'',      // Zapier, Catch Hook dello Zap B (gestionale): un altro indirizzo, mai lo stesso
+  testoConsenso:'v1 2026-12', // versione del testo delle caselle del consenso: si cambia quando cambia il testo
+  thankYouUrl:'thank-you.html',
+  gtmId:'',               // Tag Manager spento: si riaccende solo col banner dei cookie e l'ok del titolare
+  phone:'02 23188526'
+};
+</script>
+<script>(function(){
+var C=window.DI_CONFIG,$=function(s,r){return(r||document).querySelector(s)};
+if(C.draft)document.body.classList.add('draft');
+window.dataLayer=window.dataLayer||[];
+var f=$('#richiesta'),err=$('.err',f),ML=window.ModuloLead,btn=$('[type=submit]',f),lab=btn?btn.textContent:'',inVolo=false;
+function sblocca(){inVolo=false;if(btn){btn.disabled=false;btn.textContent=lab}}
+window.addEventListener('pageshow',function(ev){if(ev.persisted){sblocca();err.textContent=''}});
+f.addEventListener('submit',function(e){e.preventDefault();if(inVolo)return;err.textContent='';var grazie=C.thankYouUrl+'?lp='+encodeURIComponent(C.variant);
+if($('[name=sito_web]',f).value){location.href=grazie;return}
+var d=new FormData(f),nome=(d.get('nome')||'').trim();
+if(!d.get('provincia')){err.textContent='Scegli la tua provincia.';$('[name=provincia]',f).focus();return}
+if(nome.length<2){err.textContent='Scrivi il tuo nome.';$('[name=nome]',f).focus();return}
+if(!ML){err.textContent='Invio non disponibile. Chiamaci al '+C.phone+'.';return}
+if(!ML.cellulare(d.get('telefono'))){err.textContent='Scrivi un numero di cellulare, per esempio 333 1234567.';$('[name=telefono]',f).focus();return}
+if(!$('[name=consenso_privacy]',f).checked){err.textContent='Per inviare la richiesta serve la spunta sull\'informativa privacy.';return}
+function done(){location.href=grazie}
+if(!C.hookTelefoniste&&!C.hookGestionale&&C.draft){err.textContent='Bozza: il modulo non è ancora collegato a Zapier, la richiesta NON è partita.';return}
+inVolo=true;if(btn){btn.disabled=true;btn.textContent='Invio in corso'}
+ML.invia({modulo:f,hookTelefoniste:C.hookTelefoniste,hookGestionale:C.hookGestionale,testoConsenso:C.testoConsenso,extra:{landing:C.variant}}).then(done,function(x){sblocca();
+var nonCollegato=x&&x.message==='Modulo non collegato';
+err.textContent=(nonCollegato?'Invio non disponibile. Chiamaci al ':'Richiesta non inviata. Riprova oppure chiamaci al ')+C.phone+'.'})});
+})();</script>
+</body>
+</html>

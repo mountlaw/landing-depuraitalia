@@ -1,0 +1,6 @@
+# Il controllo, la pubblicazione e il modello li cambia solo Andrea (mountlaw):
+# una proposta di modifica che li tocca aspetta la sua approvazione.
+/controlli/ @mountlaw
+/.github/ @mountlaw
+/modello/ @mountlaw
+/.gitattributes @mountlaw

@@ -1,0 +1,55 @@
+# Il controllo (controlli/controlla.mjs) gira su ogni proposta di modifica
+# (pull request) e su ogni modifica di main. La pubblicazione su GitHub Pages
+# parte solo da main e solo se il controllo e' passato: altrimenti la pagina
+# online resta quella di prima e qui si legge cosa sistemare.
+name: Controlla e pubblica
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Controllo delle landing
+        run: node controlli/controlla.mjs
+
+  pubblica:
+    needs: controlla
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblicazione.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tutto tranne controlli, modello e istruzioni
+        run: |
+          rsync -a ./ _sito/ \
+            --exclude '.git' --exclude '.github' --exclude '.gitattributes' \
+            --exclude 'controlli' --exclude 'modello' --exclude '_sito' \
+            --exclude '*.md'
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sito
+      - id: pubblicazione
+        uses: actions/deploy-pages@v5
